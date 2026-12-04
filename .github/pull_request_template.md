@@ -35,3 +35,8 @@ Closes #
 
 ### 🧪 Testing
 
+<!-- Describe how you tested your changes -->
+
+- [ ] Unit tests pass (`pnpm run test`)
+- [ ] E2E tests pass (`pnpm run test:e2e`)
+- [ ] Linting passes (`pnpm run lint:check`)
