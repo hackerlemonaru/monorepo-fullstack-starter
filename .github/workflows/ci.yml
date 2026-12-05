@@ -15,3 +15,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  NODE_VERSION: '24'
+  PNPM_VERSION: '9.0.0'
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  # Single comprehensive job with all checks
+  ci:
+    name: CI/CD Pipeline
