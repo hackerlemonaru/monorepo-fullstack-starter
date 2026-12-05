@@ -5,3 +5,13 @@ name: CI/CD Pipeline
 # release PR. Tags don't run CI: release.yml ships what main verified.
 on:
   pull_request:
+    branches: [staging, main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+env:
