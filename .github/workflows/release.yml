@@ -86,3 +86,8 @@ jobs:
             id=$(docker compose ps -q api)
             for i in $(seq 1 30); do
               status=$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$id" 2>/dev/null || echo starting)
+              echo "attempt $i: $status"
+              if [ "$status" = "healthy" ] || [ "$status" = "running" ]; then
+                docker image prune -af --filter "until=72h"
+                exit 0
+              fi
