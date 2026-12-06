@@ -9,3 +9,18 @@ on:
     tags: ['v*']
 
 concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release, publish & deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    env:
+      TAG: ${{ github.ref_name }}
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+
+    steps:
