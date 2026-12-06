@@ -73,3 +73,16 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
+          envs: TAG
+          script: |
+            set -euo pipefail
+            cd /opt/${{ github.event.repository.name }}
+
+            sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=$TAG/" .env
+            docker compose pull api
+            docker compose up -d api
+
+            # Images without a HEALTHCHECK report plain "running".
+            id=$(docker compose ps -q api)
+            for i in $(seq 1 30); do
+              status=$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$id" 2>/dev/null || echo starting)
