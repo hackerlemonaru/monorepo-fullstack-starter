@@ -91,3 +91,13 @@ jobs:
                 docker image prune -af --filter "until=72h"
                 exit 0
               fi
+              if [ "$status" = "unhealthy" ] || [ "$status" = "exited" ]; then break; fi
+              sleep 2
+            done
+
+            echo "API did not come up on $TAG"
+            docker compose logs --tail=100 api
+            exit 1
+
+# Rollback: SSH in, set IMAGE_TAG in /opt/<repo>/.env to a previous tag,
+# then `docker compose pull api && docker compose up -d api`.
