@@ -28,3 +28,9 @@ build
 dist
 **/target/
 
+# Rust / ts-rs generated bindings
+apps/api/bindings/
+
+
+# Debug
+npm-debug.log*
