@@ -12,3 +12,10 @@ packages/db/src/generated/
 
 # Logs
 *.log
+logs/
+
+# Environment files
+.env
+.env.*
+
+# IDE files
