@@ -19,3 +19,16 @@ logs/
 .env.*
 
 # IDE files
+.vscode/
+.idea/
+
+# Git
+.git/
+
+# Husky
+.husky/_
+
+# Generated files
+routeTree.gen.ts
+next-env.d.ts
+.source/
