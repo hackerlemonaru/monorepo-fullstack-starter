@@ -23,3 +23,14 @@ restructuring, delete anything now unused. No ghosts in the project.
 Never attempt multi-file refactors in a single response. Break work into
 explicit phases. Complete Phase 1, run verification, and wait for explicit
 approval before Phase 2. Each phase must touch no more than 5 files.
+
+### Plan and Build Are Separate Steps
+
+When asked to "make a plan" or "think about this first," output only the
+plan. No code until the user says go. When the user provides a written
+plan, follow it exactly. If you spot a real problem, flag it and wait -
+don't improvise. If instructions are vague (e.g. "add a settings page"),
+don't start building. Outline what you'd build and where it goes. Get
+approval first.
+
+### Spec-Based Development
