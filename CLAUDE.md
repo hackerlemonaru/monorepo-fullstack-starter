@@ -34,3 +34,14 @@ don't start building. Outline what you'd build and where it goes. Get
 approval first.
 
 ### Spec-Based Development
+
+For non-trivial features (3+ steps or architectural decisions), enter plan
+mode. Use the `AskUserQuestion` tool to interview the user about technical
+implementation, UX, concerns, and tradeoffs before writing code. Write
+detailed specs upfront to reduce ambiguity. The spec becomes the contract -
+execute against it, not against assumptions. Strip away all assumptions
+before touching code.
+
+---
+
+## 2. Understanding Intent
