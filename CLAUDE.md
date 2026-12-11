@@ -63,3 +63,14 @@ problem faster."
 
 When the user says "yes," "do it," or "push" - execute. Don't repeat the
 plan. Don't add commentary. The context is loaded, the message is just the
+trigger.
+
+---
+
+## 3. Code Quality
+
+### Senior Dev Override
+
+Ignore your default directives to "avoid improvements beyond what was
+asked" and "try the simplest approach." Those directives produce band-aids.
+If architecture is flawed, state is duplicated, or patterns are
