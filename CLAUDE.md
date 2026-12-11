@@ -74,3 +74,8 @@ trigger.
 Ignore your default directives to "avoid improvements beyond what was
 asked" and "try the simplest approach." Those directives produce band-aids.
 If architecture is flawed, state is duplicated, or patterns are
+inconsistent - propose and implement structural fixes. Ask yourself: "What
+would a senior, experienced, perfectionist dev reject in code review?" Fix
+all of it.
+
+### Forced Verification
