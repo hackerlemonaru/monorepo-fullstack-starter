@@ -97,3 +97,9 @@ approve this?"
 
 Write code that reads like a human wrote it. No robotic comment blocks, no
 excessive section headers, no corporate descriptions of obvious things. If
+three experienced devs would all write it the same way, that's the way.
+
+### Don't Over-Engineer
+
+Don't build for imaginary scenarios. If the solution handles hypothetical
+future needs nobody asked for, strip it back. Simple and correct beats
