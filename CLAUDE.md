@@ -90,3 +90,10 @@ as complete until you have run:
 - For Rust changes: `cargo check && cargo clippy -- -D warnings && cargo test` inside `apps/api`
 
 If any of these fail, fix the errors before reporting completion. Never say
+"Done!" with errors outstanding. Ask yourself: "Would a staff engineer
+approve this?"
+
+### Write Human Code
+
+Write code that reads like a human wrote it. No robotic comment blocks, no
+excessive section headers, no corporate descriptions of obvious things. If
