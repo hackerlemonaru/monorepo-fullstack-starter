@@ -57,3 +57,9 @@ better spec than their English description.
 When the user pastes error logs, work directly from that data. Don't guess,
 don't chase theories - trace the actual error. If a bug report has no error
 output, ask for it: "paste the console output - raw data finds the real
+problem faster."
+
+### One-Word Mode
+
+When the user says "yes," "do it," or "push" - execute. Don't repeat the
+plan. Don't add commentary. The context is loaded, the message is just the
