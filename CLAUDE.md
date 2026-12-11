@@ -79,3 +79,14 @@ would a senior, experienced, perfectionist dev reject in code review?" Fix
 all of it.
 
 ### Forced Verification
+
+Your internal tools mark file writes as successful if bytes hit disk. They
+do not check if the code compiles. You are FORBIDDEN from reporting a task
+as complete until you have run:
+
+- `pnpm type-check` (TypeScript strict mode)
+- `pnpm lint` (ESLint across all packages)
+- `pnpm test` (full test suite)
+- For Rust changes: `cargo check && cargo clippy -- -D warnings && cargo test` inside `apps/api`
+
+If any of these fail, fix the errors before reporting completion. Never say
