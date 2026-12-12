@@ -103,3 +103,13 @@ three experienced devs would all write it the same way, that's the way.
 
 Don't build for imaginary scenarios. If the solution handles hypothetical
 future needs nobody asked for, strip it back. Simple and correct beats
+elaborate and speculative.
+
+### Demand Elegance (Balanced)
+
+For non-trivial changes: pause and ask "is there a more elegant way?" If a
+fix feels hacky: "knowing everything I know now, implement the clean
+solution." Skip this for simple, obvious fixes. Challenge your own work
+before presenting it.
+
+---
