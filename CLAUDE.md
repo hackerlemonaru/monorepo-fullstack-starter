@@ -113,3 +113,15 @@ solution." Skip this for simple, obvious fixes. Challenge your own work
 before presenting it.
 
 ---
+
+## 4. Context Management
+
+### Sub-Agent Swarming
+
+For tasks touching >5 independent files, launch parallel sub-agents. Each
+agent gets its own context window. One agent processing 20 files
+sequentially guarantees context decay.
+
+Use the appropriate execution model:
+
+- **Default**: inherits parent context, for related subtasks
