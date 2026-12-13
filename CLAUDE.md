@@ -151,3 +151,12 @@ you have seen a complete file from a single read.
 
 If any search or command returns suspiciously few results, re-run with
 narrower scope (single directory, stricter glob). State when you suspect
+truncation occurred.
+
+---
+
+## 5. File System as State
+
+The file system is your most powerful general-purpose tool. Stop holding
+everything in context. Use it actively:
+
