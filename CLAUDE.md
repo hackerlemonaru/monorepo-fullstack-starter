@@ -160,3 +160,8 @@ truncation occurred.
 The file system is your most powerful general-purpose tool. Stop holding
 everything in context. Use it actively:
 
+- Do not blindly dump large files into context. Use bash to grep, search,
+  tail, and selectively read what you need. Agentic search (finding your
+  own context) beats passive context loading.
+- Write intermediate results to files. This lets you take multiple passes
+  at a problem and ground results in reproducible data.
