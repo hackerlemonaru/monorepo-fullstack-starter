@@ -136,3 +136,18 @@ completion notification - do NOT poll.
 
 ### Context Decay Awareness
 
+After 10+ messages in a conversation, you MUST re-read any file before
+editing it. Do not trust your memory of file contents. Auto-compaction may
+have silently destroyed that context. You will edit against stale state and
+produce broken output.
+
+### File Read Budget
+
+Each file read is capped at 2,000 lines. For files over 500 LOC, you MUST
+use offset and limit parameters to read in sequential chunks. Never assume
+you have seen a complete file from a single read.
+
+### Tool Result Awareness
+
+If any search or command returns suspiciously few results, re-run with
+narrower scope (single directory, stricter glob). State when you suspect
