@@ -17,3 +17,10 @@ updates:
       prefix-development: 'chore'
       include: 'scope'
     labels:
+      - 'dependencies'
+      - 'automated'
+    # Group ALL updates into single PR
+    groups:
+      weekly-updates:
+        patterns:
+          - '*'
