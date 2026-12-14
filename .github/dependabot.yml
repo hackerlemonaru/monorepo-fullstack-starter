@@ -36,3 +36,12 @@ updates:
     # Repo commit 2adfa16 rolled both back for exactly this reason - without
     # these ignores, this same weekly group re-bumps them and silently
     # re-breaks every build/lint/test gate. See docs/adr/0001-toolchain-pins.md.
+    ignore:
+      - dependency-name: 'typescript'
+        versions: ['>=7']
+      - dependency-name: 'eslint'
+        versions: ['>=10']
+      # v9 is a full API rewrite that breaks the dashboard's data-table
+      # components. eb3aa4b pinned v8, then this group re-bumped it.
+      - dependency-name: '@tanstack/react-table'
+        versions: ['>=9']
