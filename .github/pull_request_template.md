@@ -8,3 +8,8 @@
 
 <!-- Link any related issues here using #issue_number -->
 
+Closes #
+
+### 🧪 Type of Change
+
+<!-- Mark with [x] the type that applies -->
