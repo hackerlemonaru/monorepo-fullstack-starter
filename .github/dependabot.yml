@@ -60,3 +60,11 @@ updates:
       - '@dzikrisyairozi'
     commit-message:
       prefix: 'ci'
+      include: 'scope'
+    labels:
+      - 'github-actions'
+      - 'automated'
+    groups:
+      github-actions-updates:
+        patterns:
+          - '*'
