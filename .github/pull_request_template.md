@@ -44,3 +44,11 @@ Closes #
 - [ ] Formatting is correct (`pnpm run format:check`)
 - [ ] Build succeeds (`pnpm run build`)
 
+### 📸 Screenshots (if applicable)
+
+<!-- Add screenshots to show visual changes -->
+
+### 📝 Additional Notes
+
+<!-- Any additional information, considerations, or context -->
+
