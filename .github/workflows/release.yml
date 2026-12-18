@@ -70,3 +70,10 @@ jobs:
         if: env.SSH_HOST != ''
         uses: appleboy/ssh-action@v1
         with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          envs: TAG
+          script: |
+            set -euo pipefail
+            cd /opt/${{ github.event.repository.name }}
