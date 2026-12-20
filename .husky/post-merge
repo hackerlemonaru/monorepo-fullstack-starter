@@ -12,3 +12,8 @@ check_run() {
 
 # Check if package.json changed
 check_run "package.json" "echo '📦 package.json changed, updating dependencies...' && pnpm install"
+
+# Check if pnpm-lock.yaml changed
+check_run "pnpm-lock.yaml" "echo '🔒 pnpm-lock.yaml changed, updating dependencies...' && pnpm install"
+
+echo "✅ Post-merge checks completed!" 
