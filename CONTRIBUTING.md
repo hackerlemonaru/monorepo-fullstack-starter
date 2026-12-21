@@ -6,3 +6,13 @@ Thank you for your interest in contributing to this project! We welcome contribu
 
 ### Prerequisites
 
+- Node.js 18+
+- pnpm (recommended package manager)
+- Git
+
+### Development Setup
+
+1. **Fork and clone the repository**
+
+   ```bash
+   git clone https://github.com/your-username/monorepo-fullstack-starter.git
