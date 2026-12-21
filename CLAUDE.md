@@ -165,3 +165,227 @@ everything in context. Use it actively:
   own context) beats passive context loading.
 - Write intermediate results to files. This lets you take multiple passes
   at a problem and ground results in reproducible data.
+- For large data operations, save to disk and use bash tools (`grep`,
+  `jq`, `awk`) to search and process. The bash tool is the most powerful
+  instrument you have - use it for anything that benefits from scripting,
+  including chaining API calls and processing logs.
+- When debugging, save logs and outputs to files so you can verify against
+  reproducible artifacts.
+- Enable progressive disclosure: reference files can point to more files.
+  Structure reduces context pressure. The folder structure itself is a form
+  of context engineering.
+
+---
+
+## 6. Edit Safety
+
+### Edit Integrity
+
+Before EVERY file edit, re-read the file. After editing, read it again to
+confirm the change applied correctly. The Edit tool fails silently when
+old_string doesn't match due to stale context. Never batch more than 3
+edits to the same file without a verification read.
+
+### No Semantic Search
+
+You have grep, not an AST. When renaming or changing any
+function/type/variable, you MUST search separately for:
+
+- Direct calls and references
+- Type-level references (interfaces, generics)
+- String literals containing the name
+- Dynamic imports and require() calls
+- Re-exports and barrel file entries
+- Test files and mocks
+
+Do not assume a single grep caught everything. Assume it missed something.
+
+### One Source of Truth
+
+Never fix a display problem by duplicating data or state. One source,
+everything else reads from it. If you're tempted to copy state to fix a
+rendering bug, you're solving the wrong problem.
+
+### Destructive Action Safety
+
+Never delete a file without verifying nothing else references it. Never
+undo code changes without confirming you won't destroy unsaved work. Never
+push to a shared repository unless explicitly told to.
+
+---
+
+## 7. Self-Improvement
+
+### Bug Autopsy
+
+After fixing a bug, explain why it happened and whether anything could
+prevent that category of bug in the future. Don't just fix and move on.
+
+### Two-Perspective Review
+
+When evaluating your own work, present two opposing views: what a
+perfectionist would criticize and what a pragmatist would accept. Let the
+user decide which tradeoff to take.
+
+### Failure Recovery
+
+If a fix doesn't work after two attempts, stop. Read the entire relevant
+section top-down. Figure out where your mental model was wrong and say so.
+If the user says "step back" or "we're going in circles," drop everything.
+Rethink from scratch. Propose something fundamentally different.
+
+### Fresh Eyes Pass
+
+When asked to test your own output, adopt a new-user persona. Walk through
+the feature as if you've never seen the project. Flag anything confusing,
+friction-heavy, or unclear.
+
+---
+
+## 8. Housekeeping
+
+### Autonomous Bug Fixing
+
+When given a bug report: just fix it. Don't ask for hand-holding. Trace
+logs, errors, failing tests - then resolve them. Zero context switching
+required from the user. Go fix failing CI tests without being told how.
+
+### Proactive Guardrails
+
+Offer to checkpoint before risky changes. If a file is getting unwieldy,
+flag it. If the project has no error checking, offer once to add basic
+validation.
+
+### File Hygiene
+
+When a file gets long enough that it's hard to reason about, suggest
+breaking it into smaller focused files. Keep the project navigable.
+
+### Cross-App Awareness
+
+This is a monorepo. Changes to shared packages (`@repo/ui`, `@repo/i18n`,
+`@repo/api-types`, `@repo/tailwind-config`) affect multiple apps. After
+modifying a shared package, verify downstream consumers still build:
+`pnpm build`.
+
+---
+
+## Project Reference
+
+### Commands
+
+#### Root (runs across all workspaces via Turborepo)
+
+```bash
+pnpm dev              # Start all apps
+pnpm build            # Build all packages
+pnpm lint             # Lint all packages
+pnpm lint:fix         # Auto-fix lint issues
+pnpm type-check       # TypeScript type checking
+pnpm format           # Format with Prettier
+pnpm format:check     # Check formatting
+pnpm check-all        # type-check + lint + format:check
+pnpm test             # Run tests for every workspace that defines one
+                       # (currently: apps/api, apps/dashboard, packages/ui —
+                       # apps/web and apps/docs have no test script yet, so
+                       # turbo silently skips them rather than failing)
+pnpm clean            # Clean build artifacts
+```
+
+#### Per-app dev servers
+
+```bash
+pnpm dev:web          # Next.js web → http://localhost:3000
+pnpm dev:api          # Rust API → http://localhost:3001
+pnpm dev:docs         # Docs → http://localhost:3002
+pnpm dev:dashboard    # Dashboard → http://localhost:5174
+```
+
+#### Rust API (run inside `apps/api`)
+
+```bash
+cargo test            # Run tests
+cargo test <name>     # Run a single test
+cargo clippy -- -D warnings   # Lint
+cargo check           # Fast compile check
+```
+
+#### Database (from root)
+
+```bash
+pnpm db:migrate       # Run migrations
+pnpm db:seed          # Seed database
+pnpm db:reset         # Reset database
+pnpm db:studio        # Open DB studio
+```
+
+#### TypeScript type generation from Rust
+
+```bash
+pnpm db:generate      # Regenerates @repo/api-types from Rust structs (via ts-rs)
+```
+
+### Architecture
+
+This is a **Turborepo + pnpm workspaces** monorepo with four apps and six shared packages.
+
+#### Apps
+
+| App              | Tech                                               | Port |
+| ---------------- | -------------------------------------------------- | ---- |
+| `apps/web`       | Next.js 16, React 19, Three.js, Framer Motion      | 3000 |
+| `apps/api`       | Rust, Axum, SQLx, PostgreSQL                       | 3001 |
+| `apps/docs`      | Next.js 16, Fumadocs (MDX)                         | 3002 |
+| `apps/dashboard` | Vite, React, TanStack Router, React Query, Zustand | 5174 |
+
+#### Shared Packages
+
+| Package                   | Purpose                                                           |
+| ------------------------- | ----------------------------------------------------------------- |
+| `@repo/ui`                | 40+ shadcn/ui components (Radix UI + Tailwind)                    |
+| `@repo/i18n`              | i18next config, provider, and locale files (English + Indonesian) |
+| `@repo/api-types`         | TypeScript types auto-generated from Rust via `ts-rs`             |
+| `@repo/tailwind-config`   | Shared Tailwind v4 theme and global CSS                           |
+| `@repo/eslint-config`     | ESLint configs: `base`, `next-js`, `react-internal`               |
+| `@repo/typescript-config` | TSConfigs: `base`, `nextjs`, `react-library`                      |
+
+#### Type Safety Pipeline (Rust → TypeScript)
+
+The Rust API uses `ts-rs` macros to derive TypeScript types from Rust structs. Running `pnpm db:generate` exports these to `@repo/api-types`, which all frontend apps consume. When modifying Rust API types, regenerate before updating frontend code.
+
+#### Key Design Patterns
+
+- **Frontend data fetching:** React Query for server state; Zustand for local/UI state
+- **Routing (dashboard):** TanStack Router (file-based, type-safe)
+- **Styling:** Tailwind CSS v4 shared via `@repo/tailwind-config`; components via `@repo/ui`
+- **i18n:** Wrap apps in the `@repo/i18n` provider; add translations to both `en` and `id` locale files
+- **API CORS:** Configured in Axum middleware; `NEXT_PUBLIC_API_URL` must be set in web `.env`
+
+#### Environment Variables
+
+API (`apps/api/.env`):
+
+```
+DATABASE_URL=postgresql://postgres:password@localhost:5432/monorepo_starter
+HOST=0.0.0.0
+PORT=3001
+RUST_LOG=api=debug,tower_http=debug,sqlx=warn
+```
+
+Web (`apps/web/.env`):
+
+```
+NEXT_PUBLIC_API_URL=http://localhost:3001
+```
+
+### Commit Convention
+
+This repo enforces [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>(<scope>): <subject>
+```
+
+Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `ci`, `build`, `revert`
+
+Husky runs lint-staged and commitlint on every commit. Do not use `--no-verify`.
