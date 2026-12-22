@@ -50,3 +50,18 @@ Thank you for your interest in contributing to this project! We welcome contribu
 │   ├── dashboard/    # Admin dashboard (Vite + React)
 │   ├── docs/         # Documentation site (Next.js + Fumadocs)
 │   └── web/          # Landing page (Next.js + R3F)
+├── packages/
+│   ├── api-types/    # Auto-generated TS types from Rust
+│   ├── eslint-config/# Shared ESLint config
+│   ├── tailwind-config/# Shared Tailwind CSS theme
+│   ├── typescript-config/ # Shared TypeScript config
+│   └── ui/           # Shared UI components
+└── .github/          # GitHub workflows
+```
+
+## 🛠️ Development Guidelines
+
+### Code Style
+
+We use automated tools to maintain code quality:
+
