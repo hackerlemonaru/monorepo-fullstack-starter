@@ -36,3 +36,17 @@ Thank you for your interest in contributing to this project! We welcome contribu
    pnpm dev --filter=@repo/dashboard
    pnpm dev --filter=api
    ```
+
+4. **Run tests**
+   ```bash
+   pnpm test
+   ```
+
+## 📁 Project Structure
+
+```text
+├── apps/
+│   ├── api/          # Rust API (Actix-Web + SQLx)
+│   ├── dashboard/    # Admin dashboard (Vite + React)
+│   ├── docs/         # Documentation site (Next.js + Fumadocs)
+│   └── web/          # Landing page (Next.js + R3F)
