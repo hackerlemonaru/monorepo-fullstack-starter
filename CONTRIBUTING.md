@@ -16,3 +16,9 @@ Thank you for your interest in contributing to this project! We welcome contribu
 
    ```bash
    git clone https://github.com/your-username/monorepo-fullstack-starter.git
+   cd monorepo-fullstack-starter
+   ```
+
+2. **Install dependencies**
+
+   ```bash
