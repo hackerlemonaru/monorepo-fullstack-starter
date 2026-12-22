@@ -22,3 +22,17 @@ Thank you for your interest in contributing to this project! We welcome contribu
 2. **Install dependencies**
 
    ```bash
+   pnpm install
+   ```
+
+3. **Start development servers**
+
+   ```bash
+   # Start all apps
+   pnpm dev
+
+   # Or start specific apps
+   pnpm dev --filter=web
+   pnpm dev --filter=@repo/dashboard
+   pnpm dev --filter=api
+   ```
