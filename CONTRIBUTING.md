@@ -77,3 +77,15 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 ```
 type(scope): description
 
+feat(ui): add new button component
+fix(api): resolve authentication issue
+docs: update README with setup instructions
+```
+
+**Types:**
+
+- `feat` - New features
+- `fix` - Bug fixes
+- `docs` - Documentation changes
+- `style` - Code style changes
+- `refactor` - Code refactoring
