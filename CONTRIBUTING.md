@@ -65,3 +65,15 @@ Thank you for your interest in contributing to this project! We welcome contribu
 
 We use automated tools to maintain code quality:
 
+- **ESLint** - Code linting
+- **Prettier** - Code formatting
+- **Husky** - Git hooks
+- **Commitlint** - Commit message linting
+
+### Commit Messages
+
+We follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+type(scope): description
+
