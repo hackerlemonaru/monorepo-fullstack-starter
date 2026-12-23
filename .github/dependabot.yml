@@ -53,3 +53,13 @@ updates:
     schedule:
       interval: 'monthly'
       time: '10:00'
+    open-pull-requests-limit: 1
+    reviewers:
+      - '@dzikrisyairozi'
+    assignees:
+      - '@dzikrisyairozi'
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
+    labels:
+      - 'github-actions'
