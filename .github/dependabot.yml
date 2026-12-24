@@ -63,3 +63,8 @@ updates:
       include: 'scope'
     labels:
       - 'github-actions'
+      - 'automated'
+    groups:
+      github-actions-updates:
+        patterns:
+          - '*'
