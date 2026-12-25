@@ -39,3 +39,17 @@ jobs:
           run_install: false
 
       - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Update lockfile if needed
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            echo "Lockfile exists, checking compatibility..."
+            pnpm install --lockfile-only
+          fi
