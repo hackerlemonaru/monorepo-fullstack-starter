@@ -4,3 +4,9 @@ name: Release
 # GitHub Release, pushes the API image to GHCR and rolls it out to the VPS.
 # CI is not re-run here: the staging -> main PR already ran it on this
 # exact code.
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release
