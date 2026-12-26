@@ -67,3 +67,12 @@ jobs:
       # Skipped until SSH_HOST / SSH_USER / SSH_KEY repo secrets exist
       # (the VPS needs /opt/<repo> with a docker-compose.yml and .env).
       - name: Deploy to VPS
+        if: env.SSH_HOST != ''
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          envs: TAG
+          script: |
+            set -euo pipefail
