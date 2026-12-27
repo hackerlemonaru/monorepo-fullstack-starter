@@ -100,3 +100,4 @@ jobs:
             exit 1
 
 # Rollback: SSH in, set IMAGE_TAG in /opt/<repo>/.env to a previous tag,
+# then `docker compose pull api && docker compose up -d api`.
