@@ -10,3 +10,17 @@ node_modules
 .env.local
 .env.development.local
 .env.test.local
+.env.production.local
+
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+.next/
+out/
