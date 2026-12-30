@@ -11,3 +11,8 @@ work → repeat.** Every directive below serves one of these phases.
 
 ## 1. Pre-Work
 
+### Step 0: Delete Before You Build
+
+Dead code accelerates context compaction. Before ANY structural refactor on
+a file >300 LOC, first remove all dead props, unused exports, unused
+imports, and debug logs. Commit this cleanup separately. After any
