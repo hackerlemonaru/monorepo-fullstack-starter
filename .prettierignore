@@ -15,3 +15,10 @@ packages/db/src/generated/
 logs/
 
 # Environment files
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+
