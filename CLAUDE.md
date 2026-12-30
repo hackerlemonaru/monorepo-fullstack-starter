@@ -43,3 +43,15 @@ execute against it, not against assumptions. Strip away all assumptions
 before touching code.
 
 ---
+
+## 2. Understanding Intent
+
+### Follow References, Not Descriptions
+
+When the user points to existing code as a reference, study it thoroughly
+before building. Match its patterns exactly. The user's working code is a
+better spec than their English description.
+
+### Work From Raw Data
+
+When the user pastes error logs, work directly from that data. Don't guess,
