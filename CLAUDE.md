@@ -114,3 +114,11 @@ before presenting it.
 
 ---
 
+## 4. Context Management
+
+### Sub-Agent Swarming
+
+For tasks touching >5 independent files, launch parallel sub-agents. Each
+agent gets its own context window. One agent processing 20 files
+sequentially guarantees context decay.
+
