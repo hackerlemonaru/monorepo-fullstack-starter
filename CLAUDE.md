@@ -155,3 +155,10 @@ truncation occurred.
 
 ---
 
+## 5. File System as State
+
+The file system is your most powerful general-purpose tool. Stop holding
+everything in context. Use it actively:
+
+- Do not blindly dump large files into context. Use bash to grep, search,
+  tail, and selectively read what you need. Agentic search (finding your
