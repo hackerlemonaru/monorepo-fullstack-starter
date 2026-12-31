@@ -122,3 +122,17 @@ For tasks touching >5 independent files, launch parallel sub-agents. Each
 agent gets its own context window. One agent processing 20 files
 sequentially guarantees context decay.
 
+Use the appropriate execution model:
+
+- **Default**: inherits parent context, for related subtasks
+- **Worktree**: gets own git worktree, isolated branch, for independent
+  parallel work across the same repo
+
+One task per sub-agent for focused execution. Offload research,
+exploration, and parallel analysis to sub-agents to keep the main context
+window clean. Use `run_in_background` for long-running tasks so the main
+agent can continue other work while sub-agents execute. Wait for the
+completion notification - do NOT poll.
+
+### Context Decay Awareness
+
