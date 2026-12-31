@@ -149,3 +149,9 @@ you have seen a complete file from a single read.
 
 ### Tool Result Awareness
 
+If any search or command returns suspiciously few results, re-run with
+narrower scope (single directory, stricter glob). State when you suspect
+truncation occurred.
+
+---
+
