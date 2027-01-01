@@ -241,3 +241,10 @@ the feature as if you've never seen the project. Flag anything confusing,
 friction-heavy, or unclear.
 
 ---
+
+## 8. Housekeeping
+
+### Autonomous Bug Fixing
+
+When given a bug report: just fix it. Don't ask for hand-holding. Trace
+logs, errors, failing tests - then resolve them. Zero context switching
