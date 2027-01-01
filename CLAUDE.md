@@ -265,3 +265,8 @@ breaking it into smaller focused files. Keep the project navigable.
 
 This is a monorepo. Changes to shared packages (`@repo/ui`, `@repo/i18n`,
 `@repo/api-types`, `@repo/tailwind-config`) affect multiple apps. After
+modifying a shared package, verify downstream consumers still build:
+`pnpm build`.
+
+---
+
