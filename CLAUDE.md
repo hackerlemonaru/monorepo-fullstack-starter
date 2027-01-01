@@ -235,3 +235,9 @@ If the user says "step back" or "we're going in circles," drop everything.
 Rethink from scratch. Propose something fundamentally different.
 
 ### Fresh Eyes Pass
+
+When asked to test your own output, adopt a new-user persona. Walk through
+the feature as if you've never seen the project. Flag anything confusing,
+friction-heavy, or unclear.
+
+---
