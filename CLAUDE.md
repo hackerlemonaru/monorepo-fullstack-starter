@@ -210,3 +210,13 @@ rendering bug, you're solving the wrong problem.
 
 Never delete a file without verifying nothing else references it. Never
 undo code changes without confirming you won't destroy unsaved work. Never
+push to a shared repository unless explicitly told to.
+
+---
+
+## 7. Self-Improvement
+
+### Bug Autopsy
+
+After fixing a bug, explain why it happened and whether anything could
+prevent that category of bug in the future. Don't just fix and move on.
