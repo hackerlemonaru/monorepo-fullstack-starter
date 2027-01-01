@@ -257,3 +257,11 @@ flag it. If the project has no error checking, offer once to add basic
 validation.
 
 ### File Hygiene
+
+When a file gets long enough that it's hard to reason about, suggest
+breaking it into smaller focused files. Keep the project navigable.
+
+### Cross-App Awareness
+
+This is a monorepo. Changes to shared packages (`@repo/ui`, `@repo/i18n`,
+`@repo/api-types`, `@repo/tailwind-config`) affect multiple apps. After
