@@ -248,3 +248,12 @@ friction-heavy, or unclear.
 
 When given a bug report: just fix it. Don't ask for hand-holding. Trace
 logs, errors, failing tests - then resolve them. Zero context switching
+required from the user. Go fix failing CI tests without being told how.
+
+### Proactive Guardrails
+
+Offer to checkpoint before risky changes. If a file is getting unwieldy,
+flag it. If the project has no error checking, offer once to add basic
+validation.
+
+### File Hygiene
