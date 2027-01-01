@@ -199,3 +199,14 @@ function/type/variable, you MUST search separately for:
 - Test files and mocks
 
 Do not assume a single grep caught everything. Assume it missed something.
+
+### One Source of Truth
+
+Never fix a display problem by duplicating data or state. One source,
+everything else reads from it. If you're tempted to copy state to fix a
+rendering bug, you're solving the wrong problem.
+
+### Destructive Action Safety
+
+Never delete a file without verifying nothing else references it. Never
+undo code changes without confirming you won't destroy unsaved work. Never
