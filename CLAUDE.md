@@ -301,3 +301,10 @@ pnpm dev:docs         # Docs → http://localhost:3002
 pnpm dev:dashboard    # Dashboard → http://localhost:5174
 ```
 
+#### Rust API (run inside `apps/api`)
+
+```bash
+cargo test            # Run tests
+cargo test <name>     # Run a single test
+cargo clippy -- -D warnings   # Lint
+cargo check           # Fast compile check
