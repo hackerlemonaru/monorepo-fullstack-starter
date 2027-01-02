@@ -270,3 +270,18 @@ modifying a shared package, verify downstream consumers still build:
 
 ---
 
+## Project Reference
+
+### Commands
+
+#### Root (runs across all workspaces via Turborepo)
+
+```bash
+pnpm dev              # Start all apps
+pnpm build            # Build all packages
+pnpm lint             # Lint all packages
+pnpm lint:fix         # Auto-fix lint issues
+pnpm type-check       # TypeScript type checking
+pnpm format           # Format with Prettier
+pnpm format:check     # Check formatting
+pnpm check-all        # type-check + lint + format:check
