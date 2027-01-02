@@ -296,3 +296,8 @@ pnpm clean            # Clean build artifacts
 
 ```bash
 pnpm dev:web          # Next.js web → http://localhost:3000
+pnpm dev:api          # Rust API → http://localhost:3001
+pnpm dev:docs         # Docs → http://localhost:3002
+pnpm dev:dashboard    # Dashboard → http://localhost:5174
+```
+
