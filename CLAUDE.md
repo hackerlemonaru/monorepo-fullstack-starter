@@ -285,3 +285,14 @@ pnpm type-check       # TypeScript type checking
 pnpm format           # Format with Prettier
 pnpm format:check     # Check formatting
 pnpm check-all        # type-check + lint + format:check
+pnpm test             # Run tests for every workspace that defines one
+                       # (currently: apps/api, apps/dashboard, packages/ui —
+                       # apps/web and apps/docs have no test script yet, so
+                       # turbo silently skips them rather than failing)
+pnpm clean            # Clean build artifacts
+```
+
+#### Per-app dev servers
+
+```bash
+pnpm dev:web          # Next.js web → http://localhost:3000
